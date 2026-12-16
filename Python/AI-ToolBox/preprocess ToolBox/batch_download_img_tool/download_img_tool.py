@@ -21,7 +21,9 @@ python version: python 3.5
 import os
 import sys
 import argparse, textwrap
+import tempfile
 import requests
+import cv2
 import numpy as np
 
 # set options
@@ -66,11 +68,26 @@ def _get_img_by_url(url, save_dir):
     #response = requests.get(url,timeout=0.1,proxies=proxies)
     pic_name = url.split('/')[-1]
     response = requests.get(url,timeout=1)
+    response.raise_for_status()
 
-    # save image
-    with open(save_dir + pic_name, 'wb') as fd:
-        for chunk in response.iter_content(128):  # iter_content saving while downloading
-            fd.write(chunk)
+    content_type = response.headers.get('Content-Type', '')
+    if not content_type.lower().startswith('image/'):
+        raise ValueError('unexpected Content-Type: {!r}'.format(content_type))
+    content = response.content
+    decoded = cv2.imdecode(np.frombuffer(content, np.uint8), cv2.IMREAD_UNCHANGED) if content else None
+    if decoded is None:
+        raise ValueError('response body is not a decodable image')
+
+    # save image via a temporary file so failed writes never leave a corrupt jpg
+    fd, temp_path = tempfile.mkstemp(dir=save_dir, prefix='.download-', suffix='.tmp')
+    try:
+        with os.fdopen(fd, 'wb') as f:
+            f.write(content)
+        os.replace(temp_path, save_dir + pic_name)
+    except Exception:
+        if os.path.exists(temp_path):
+            os.remove(temp_path)
+        raise
     print(pic_name,'  OK')
 
 

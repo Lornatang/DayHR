@@ -103,7 +103,7 @@ if __name__ == "__main__":
             image_path = os.path.join(root, filename)
             try:
                 is_hit, pred_label = detect(model, image_path, threshold)
-            except Exception,e:
+            except Exception as e:
                 print("error occur: {}".format(repr(e)))
                 continue
             if(is_hit == False):
@@ -126,7 +126,7 @@ if __name__ == "__main__":
             image_path = os.path.join(root, filename)
             try:
                 is_hit, pred_label = detect(model, image_path, threshold)
-            except Exception,e:
+            except Exception as e:
                 print("error occur: {}".format(repr(e)))
                 continue
             if(is_hit == True):

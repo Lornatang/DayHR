@@ -167,7 +167,7 @@ def _convert_dataset(split_name, filenames, class_names_to_ids):
                 #tf_example = dataset_utils.get_tf_example_RGB(filenames[i], class_id)
                 #tf_example = dataset_utils.get_tf_example_RGB_RESIZE2(filenames[i], class_id, _ZOOM_SIZE)
                 tf_example = dataset_utils.get_tf_example_RGB_RESIZE(filenames[i], class_id, _ZOOM_SIZE)
-            except Exception, e:
+            except Exception as e:
                 print("error occur! img {} with error: {}".format(filenames[i], repr(e)))
                 error_count += 1
                 continue
@@ -191,10 +191,10 @@ def build_tfrecord(dataset_root_dir, tfrecord_save_path):
   if not tf.gfile.Exists(tfrecord_save_path):
     tf.gfile.MakeDirs(tfrecord_save_path)
   else:
-	print("tfrecord_save_path has exist, please check!")
-	print("stop")
-	return
-	
+    print("tfrecord_save_path has exist, please check!")
+    print("stop")
+    return
+
 
   print('\nloading all images\' filename list...')
   photo_filenames, class_names = _get_filenames_and_classes(dataset_root_dir)
