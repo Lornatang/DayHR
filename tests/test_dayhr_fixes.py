@@ -16,6 +16,8 @@ RESNET_SRC = (REPO_ROOT / 'Python' / 'AI-ToolBox' / 'computer_vision' /
                'image_classification_tf' / 'resnet50_slim_demo1' / 'src')
 DOWNLOAD_TOOL = (REPO_ROOT / 'Python' / 'AI-ToolBox' / 'preprocess ToolBox' /
                  'batch_download_img_tool' / 'download_img_tool.py')
+DANBOORU_GRABBER = (REPO_ROOT / 'Python' / 'AI-ToolBox' / 'preprocess ToolBox' /
+                    'web_crawler_demo' / 'danbooru_crawler' / 'grabber.py')
 
 
 def load_download_tool():
@@ -56,6 +58,9 @@ class TestPython3Syntax(unittest.TestCase):
     def test_recall_precision_test_compiles_under_python3(self):
         path = RESNET_SRC / 'recall_precision_test.py'
         compile(path.read_bytes(), str(path), 'exec')
+
+    def test_danbooru_grabber_compiles_under_python3(self):
+        compile(DANBOORU_GRABBER.read_bytes(), str(DANBOORU_GRABBER), 'exec')
 
 
 class TestDownloadImage(unittest.TestCase):

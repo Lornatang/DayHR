@@ -179,13 +179,13 @@ def main():
             break
         # start downloading current tag
         status = 'not done yet'
-    	n = 1
+        n = 1
         while n <= max_page_num and status == 'not done yet':
             print("\nstart downloading page {}...".format(n))
             grabber(tag, n)
             n = n + 1
             save_obj(id_set, id_set_path)
-	print('Download successful!')
+        print('Download successful!')
 
 
 if __name__ == '__main__':
